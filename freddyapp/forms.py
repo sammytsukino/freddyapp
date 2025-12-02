@@ -5,19 +5,20 @@ from .models import Animatronic
 class AnimatronicForm(forms.ModelForm):
     class Meta:
         model = Animatronic
-        fields = ['name', 'animal', 'build_date', 'decommissioned']
-        # Etiquetas de los campos según enunciado
+        fields = ['name', 'animal', 'build_date', 'decommissioned', 'parties']
+        # Etiquetas de los campos  
         labels = {
             'name': 'Name',
             'animal': 'Animal type',
             'build_date': 'Build date',
             'decommissioned': 'Decommissioned',
+            'parties': 'Parties',
         }
         # Widget de calendario para el campo build_date
         widgets = {
             'build_date': forms.DateInput(attrs={'type': 'date'}),
         }
-        # Mensajes de error personalizados según enunciado
+        # Mensajes de error personalizados  
         error_messages = {
             'name': {
                 'required': 'The name of the animatronic is required',

@@ -28,14 +28,21 @@ source .venv/Scripts/activate
 pip install -r requirements.txt
 ```
 
-3. Aplicar migraciones y (opcional) crear superusuario:
+3. Aplicar migraciones y crear superusuario:
 
 ```bash
 python manage.py migrate
 python manage.py createsuperuser
 ```
 
-4. Ejecutar servidor de desarrollo:
+4. Configurar grupos y permisos en el admin de Django:
+   - Acceder a `http://127.0.0.1:8000/admin/` con el superusuario
+   - Ir a "Authentication and Authorization" → "Groups"
+   - Crear los siguientes grupos con sus permisos:
+     * **Client**: con permiso para ver Animatronic (`view_animatronic`). Los usuarios que se registren tendrán este grupo por defecto.
+     * **Staff**: con todos los permisos para Animatronic (`add_animatronic`, `change_animatronic`, `delete_animatronic`, `view_animatronic`).
+
+5. Ejecutar servidor de desarrollo:
 
 ```bash
 python manage.py runserver
